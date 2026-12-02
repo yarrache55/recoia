@@ -1,0 +1,31 @@
+// gRPC contract between catalog-service (server) and recommendation-service (client).
+// The SAME file is copied in recommendation-service/src/main/proto.
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.recoia.grpc.catalog";
+
+package recoia.catalog;
+
+service CatalogService {
+  // Returns the whole catalog (used to compute recommendations)
+  rpc ListBooks (ListBooksRequest) returns (BookList);
+}
+
+message ListBooksRequest {}
+
+message BookMessage {
+  int64 id = 1;
+  string title = 2;
+  string author = 3;
+  string genre = 4;
+  string description = 5;
+  repeated string tags = 6;
+  string image_url = 7;
+  int32 pages = 8;            // 0 = unknown
+  int32 publication_year = 9; // 0 = unknown
+}
+
+message BookList {
+  repeated BookMessage books = 1;
+}

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Root "aggregator" POM: it only lists the 7 microservices so that
+  IntelliJ can open them all at once. Each service stays an independent
+  Spring Boot application with its own pom.xml.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.recoia</groupId>
+    <artifactId>recoia-backend</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <name>RecoIA backend</name>
+
+    <modules>
+        <!-- technical services -->
+        <module>config-service</module>
+        <module>discovery-service</module>
+        <module>gateway-service</module>
+        <!-- business services -->
+        <module>user-service</module>
+        <module>catalog-service</module>
+        <module>activity-service</module>
+        <module>recommendation-service</module>
+    </modules>
+</project>

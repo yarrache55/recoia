@@ -1,0 +1,34 @@
+// gRPC contract between activity-service (server) and recommendation-service (client).
+// The SAME file is copied in recommendation-service/src/main/proto.
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.recoia.grpc.activity";
+
+package recoia.activity;
+
+service ActivityService {
+  // Everything a student did: ratings, favorites, views, feedback on recommendations
+  rpc GetStudentActivity (StudentActivityRequest) returns (StudentActivity);
+}
+
+message StudentActivityRequest {
+  int64 student_id = 1;
+}
+
+message RatingMessage {
+  int64 book_id = 1;
+  int32 stars = 2;
+}
+
+message FeedbackMessage {
+  int64 book_id = 1;
+  bool accepted = 2;
+}
+
+message StudentActivity {
+  repeated RatingMessage ratings = 1;
+  repeated int64 favorite_book_ids = 2;
+  repeated int64 viewed_book_ids = 3;
+  repeated FeedbackMessage feedback = 4;
+}

@@ -1,0 +1,29 @@
+# GraphQL schema of the catalog.
+# The Angular app asks exactly for the fields it needs, e.g.:
+#   query { books(search: "dune", page: 0, size: 12) { content { id title imageUrl } totalPages } }
+
+type Query {
+    books(search: String, genre: String, page: Int = 0, size: Int = 12): BookPage!
+    book(id: ID!): Book
+    genres: [String!]!
+}
+
+type Book {
+    id: ID!
+    title: String!
+    author: String!
+    genre: String!
+    description: String
+    tags: [String!]!
+    publicationYear: Int
+    pages: Int
+    imageUrl: String
+    hasPdf: Boolean!
+}
+
+type BookPage {
+    content: [Book!]!
+    totalElements: Int!
+    totalPages: Int!
+    page: Int!
+}
