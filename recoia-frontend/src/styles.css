@@ -1,0 +1,106 @@
+/* =========================================================
+   RecoIA — global styles ("cozy online library" theme)
+   Colors and shapes are defined ONCE here as CSS variables,
+   then reused by every component.
+   ========================================================= */
+:root {
+  --ground: #E8DCCF;      /* page background (sand) */
+  --paper: #FCF8F3;       /* app panel */
+  --panel: #F3EBE2;       /* secondary panels, inputs */
+  --line: #EFE5DA;        /* thin borders */
+  --ink: #3B2F3F;         /* main text */
+  --muted: #7A6B73;       /* secondary text */
+  --author: #B4503F;      /* author names */
+  --plum: #6F5BAA;        /* main accent (buttons, Biblio) */
+  --plum-soft: #EDE7FA;
+  --plum-ink: #4E3E8C;
+  --coral: #E9775F;
+  --mustard: #F2B544;
+  --teal: #4E9A8F;
+  --blue: #3E6FA8;
+  --pink: #D9668A;
+  --ok-bg: #E3F2EE;
+  --ok-ink: #1F6157;
+  --error-bg: #FBE3DE;
+  --error-ink: #A63A26;
+  --radius-lg: 30px;
+  --radius: 20px;
+  --font-title: 'Fredoka', system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; min-height: 100%; }
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+a { color: var(--ink); }
+a:hover { color: var(--plum); }
+
+h1, h2, h3 { font-family: var(--font-title); font-weight: 600; margin: 0; line-height: 1.15; }
+h1 { font-size: 32px; }
+h2 { font-size: 22px; }
+h3 { font-size: 18px; }
+
+/* ---------- Layout ---------- */
+.page { display: flex; flex-direction: column; gap: 24px; }
+.page-header { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; }
+.page-header .grow { margin-right: auto; }
+.eyebrow { font-size: 14px; font-weight: 700; color: var(--muted); }
+.muted { color: var(--muted); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.panel { background: var(--panel); border-radius: var(--radius); padding: 20px; }
+.card { background: #fff; border: 1.5px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.grid-books { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 28px 22px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 20px; border-radius: 999px; border: 0;
+  background: var(--panel); color: var(--ink);
+  font: inherit; font-weight: 800; font-size: 14px; text-decoration: none; cursor: pointer;
+}
+.btn:hover { filter: brightness(0.97); color: var(--ink); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn-primary { background: var(--plum); color: #fff; }
+.btn-primary:hover { color: #fff; }
+.btn-dark { background: var(--ink); color: #fff; }
+.btn-dark:hover { color: #fff; }
+.btn-danger { background: var(--error-bg); color: var(--error-ink); }
+.btn-icon { width: 44px; padding: 0; }
+.btn-small { min-height: 36px; padding: 0 14px; font-size: 13px; }
+
+/* ---------- Forms ---------- */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 14px; font-weight: 800; }
+.input, select.input, textarea.input {
+  width: 100%; min-height: 50px; padding: 0 18px; border-radius: 999px; border: 0;
+  background: var(--panel); color: var(--ink); font: inherit; font-size: 15px;
+}
+textarea.input { border-radius: var(--radius); padding: 14px 18px; min-height: 96px; resize: vertical; line-height: 1.5; }
+.input:focus-visible, .btn:focus-visible, a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--plum); outline-offset: 2px;
+}
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+
+/* ---------- Messages ---------- */
+.alert { padding: 12px 16px; border-radius: 16px; font-size: 14px; }
+.alert-error { background: var(--error-bg); color: var(--error-ink); }
+.alert-ok { background: var(--ok-bg); color: var(--ok-ink); }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; }
+.pill-plum { background: var(--plum-soft); color: var(--plum-ink); }
+.pill-ok { background: var(--ok-bg); color: var(--ok-ink); }
+
+/* ---------- Tables (admin) ---------- */
+.table-wrap { overflow-x: auto; }
+table.table { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 14px; }
+table.table th { text-align: left; color: var(--muted); font-weight: 800; padding: 10px 12px; border-bottom: 1.5px solid var(--line); }
+table.table td { padding: 10px 12px; border-bottom: 1px solid var(--panel); vertical-align: middle; }

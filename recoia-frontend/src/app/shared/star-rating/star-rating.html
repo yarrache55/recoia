@@ -1,0 +1,20 @@
+@if (readonly()) {
+  <span class="stars small" role="img" [attr.aria-label]="(value() ?? 0) + ' out of 5 stars'">
+    @for (s of stars(); track s.n) {
+      <svg viewBox="0 0 24 24" [attr.fill]="s.filled ? '#F2B544' : 'none'" stroke="#C98A12" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3l2.6 5.6L20 9.3l-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.4-.7z" />
+      </svg>
+    }
+  </span>
+} @else {
+  <span class="stars" role="group" aria-label="Rate this book">
+    @for (s of stars(); track s.n) {
+      <button type="button" (click)="rated.emit(s.n)" [attr.aria-pressed]="value() === s.n"
+              [attr.aria-label]="'Give ' + s.n + (s.n === 1 ? ' star' : ' stars')">
+        <svg viewBox="0 0 24 24" [attr.fill]="s.filled ? '#F2B544' : 'none'" stroke="#C98A12" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l2.6 5.6L20 9.3l-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.4-.7z" />
+        </svg>
+      </button>
+    }
+  </span>
+}

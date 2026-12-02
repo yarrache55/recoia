@@ -1,0 +1,71 @@
+<div class="frame">
+  <div class="shell">
+    <aside class="side">
+      <h1 class="hero">Tell us what<br>you <span class="accent">study</span>.</h1>
+      <p class="lead">We use your subjects, your program and your preferences to pick books from the university library. You can change them later in your profile.</p>
+      <div class="stack" aria-hidden="true">
+        <span style="width: 120px; height: 24px; background: #E9775F; margin-left: 16px"></span>
+        <span style="width: 140px; height: 30px; background: #6F5BAA"></span>
+        <span style="width: 128px; height: 24px; background: #F2B544; margin-left: -12px"></span>
+        <span style="width: 146px; height: 32px; background: #4E9A8F"></span>
+        <span style="width: 132px; height: 26px; background: #D9668A; margin-left: 10px"></span>
+        <span style="width: 150px; height: 30px; background: #3E6FA8"></span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <form class="form" (ngSubmit)="submit()">
+        <h2 class="form-title">Create your library account</h2>
+        <p class="muted">Already have one? <a routerLink="/login"><strong>Log in</strong></a></p>
+
+        @if (error()) {
+          <p class="alert alert-error" role="alert">{{ error() }}</p>
+        }
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" class="input" name="fullName" [(ngModel)]="fullName" required autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="email">University email</label>
+            <input id="email" class="input" type="email" name="email" [(ngModel)]="email" required autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="password">Password (6 characters min.)</label>
+            <input id="password" class="input" type="password" name="password" [(ngModel)]="password" required minlength="6" autocomplete="new-password">
+          </div>
+          <div class="field">
+            <label for="program">Study program</label>
+            <select id="program" class="input" name="program" [(ngModel)]="program" required>
+              <option value="" disabled>Choose your program…</option>
+              @for (g of groups; track g.department) {
+                <optgroup [label]="g.department">
+                  @for (p of g.programs; track p) {
+                    <option [value]="programValue(g.department, p)">{{ p }}</option>
+                  }
+                </optgroup>
+              }
+            </select>
+          </div>
+        </div>
+
+        <fieldset class="subjects">
+          <legend>Which subjects interest you? <span class="muted">· {{ interests().length }} chosen, pick at least 2</span></legend>
+          <app-chip-group [options]="subjects()" [(selected)]="interests" label="Subjects" />
+        </fieldset>
+
+        <div class="field">
+          <label for="pref">What kind of books help you? <span class="muted">(optional)</span></label>
+          <textarea id="pref" class="input" name="preferences" [(ngModel)]="preferences" rows="3"
+                    placeholder="e.g. practical books with exercises for my exams"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary big"
+                [disabled]="loading() || !fullName() || !email() || password().length < 6 || !program()">
+          {{ loading() ? 'Creating your account…' : 'Create my account' }}
+        </button>
+      </form>
+    </main>
+  </div>
+</div>

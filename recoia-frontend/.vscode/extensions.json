@@ -1,0 +1,8 @@
+{
+  // VS Code proposes to install these extensions when you open the project
+  "recommendations": [
+    "angular.ng-template",
+    "esbenp.prettier-vscode",
+    "usernamehw.errorlens"
+  ]
+}

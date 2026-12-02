@@ -1,0 +1,12 @@
+.wrap { padding: 26px 32px 40px; }
+.search {
+  flex: 0 1 520px; display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 6px 0 18px;
+  border-radius: 999px; background: var(--panel);
+}
+.search input { flex: 1 1 auto; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 15px; color: var(--ink); }
+.search input:focus-visible { outline: none; }
+.search:focus-within { outline: 3px solid var(--plum); outline-offset: 2px; }
+.search .btn { min-height: 40px; }
+.count { color: var(--ink); }
+.dim { opacity: 0.5; }
+.pager { display: flex; align-items: center; justify-content: center; gap: 16px; font-weight: 700; }

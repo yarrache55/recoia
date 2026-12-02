@@ -1,0 +1,62 @@
+<div class="layout">
+  <main class="main page">
+    <form class="search" (ngSubmit)="goSearch()" role="search">
+      <label for="home-search" class="visually-hidden">Search the library</label>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7A6B73" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="home-search" name="q" [(ngModel)]="search" placeholder="Search a title, an author, a subject…">
+      <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+
+    @if (genres().length) {
+      <nav class="shelves" aria-label="Subjects">
+        @for (g of genres(); track g) {
+          <a class="shelf" [routerLink]="['/explore']" [queryParams]="{ genre: g }">
+            <span class="spines" aria-hidden="true"><span></span><span></span><span></span></span>
+            {{ g }}
+          </a>
+        }
+      </nav>
+    }
+
+    <section class="page" aria-labelledby="picked">
+      <div class="page-header">
+        <div class="grow">
+          <span class="eyebrow">{{ auth.user()?.program }}</span>
+          <h1 id="picked">Picked for you, {{ firstName() }}</h1>
+        </div>
+        <button type="button" class="btn" (click)="load()" [disabled]="loading()">Refresh</button>
+      </div>
+
+      @if (notice()) {
+        <p class="alert alert-ok" role="status">{{ notice() }}</p>
+      }
+      @if (error()) {
+        <p class="alert alert-error" role="alert">{{ error() }}</p>
+      }
+
+      @if (loading()) {
+        <p class="muted">The AI is choosing books for you…</p>
+      } @else if (picks().length === 0 && !error()) {
+        <p class="muted">No recommendation yet. Add interests in your profile or rate a few books.</p>
+      } @else {
+        <div class="grid-books">
+          @for (b of picks(); track b.bookId) {
+            <app-book-card [book]="b" [match]="b.matchPercent" [reason]="b.reason">
+              @if (isAccepted(b)) {
+                <span class="pill pill-ok">Added to your taste</span>
+              } @else {
+                <button type="button" class="btn btn-small btn-dark" (click)="yes(b)" [attr.aria-label]="'Yes, more like ' + b.title">Yes</button>
+                <button type="button" class="btn btn-small" (click)="no(b)" [attr.aria-label]="'Not for me: ' + b.title">No</button>
+              }
+              <button type="button" class="btn btn-small why" (click)="why(b)" [disabled]="chat.thinking()">Why?</button>
+            </app-book-card>
+          }
+        </div>
+      }
+    </section>
+  </main>
+
+  <div class="side">
+    <app-biblio-chat />
+  </div>
+</div>

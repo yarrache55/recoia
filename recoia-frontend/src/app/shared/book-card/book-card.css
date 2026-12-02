@@ -1,0 +1,10 @@
+.card-book { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.link { display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: var(--ink); }
+.link:hover .title { color: var(--plum); }
+.title { font-weight: 800; font-size: 15px; line-height: 1.25; }
+.author { font-size: 13px; font-weight: 600; color: var(--author); }
+.meta { font-size: 13px; color: var(--muted); }
+.match { align-self: flex-start; margin-top: 6px; }
+.reason { margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--plum-ink); }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.actions:empty { display: none; }

@@ -1,0 +1,47 @@
+<main class="wrap page">
+  <div class="page-header">
+    <div class="grow">
+      <span class="eyebrow">University library</span>
+      <h1>Explore the catalogue</h1>
+    </div>
+    <form class="search" role="search" (ngSubmit)="apply()">
+      <label for="ex-search" class="visually-hidden">Search the catalogue</label>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7A6B73" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="ex-search" name="q" [(ngModel)]="search" placeholder="Title, author or topic…">
+      <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+  </div>
+
+  <app-chip-group [options]="genres()" [selected]="selectedGenre()" (selectedChange)="onGenreChange($event)"
+                  [multiple]="false" label="Filter by subject" />
+
+  @if (error()) {
+    <p class="alert alert-error" role="alert">{{ error() }}</p>
+  }
+
+  @if (result(); as r) {
+    <p class="muted" aria-live="polite">
+      <strong class="count">{{ r.totalElements }} book{{ r.totalElements === 1 ? '' : 's' }}</strong>
+      @if (search()) { for “{{ search() }}” }
+      @if (selectedGenre().length) { in {{ selectedGenre()[0] }} }
+    </p>
+
+    <div class="grid-books" [class.dim]="loading()">
+      @for (b of r.content; track b.id) {
+        <app-book-card [book]="b" [pages]="b.pages" />
+      } @empty {
+        <p class="muted">No book found. Try another word, or ask Biblio on the home page.</p>
+      }
+    </div>
+
+    @if (r.totalPages > 1) {
+      <nav class="pager" aria-label="Pages">
+        <button type="button" class="btn" (click)="apply(r.page - 1)" [disabled]="r.page === 0">Previous</button>
+        <span>Page {{ r.page + 1 }} of {{ r.totalPages }}</span>
+        <button type="button" class="btn" (click)="apply(r.page + 1)" [disabled]="r.page + 1 >= r.totalPages">Next</button>
+      </nav>
+    }
+  } @else if (loading()) {
+    <p class="muted">Loading the catalogue…</p>
+  }
+</main>

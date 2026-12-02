@@ -1,0 +1,62 @@
+<main class="wrap page">
+  <div class="page-header">
+    <div class="grow">
+      <span class="eyebrow">University library</span>
+      <h1>How students use the library</h1>
+    </div>
+    @if (recoStats(); as r) {
+      <span class="pill pill-ok ai"><span class="dot" aria-hidden="true"></span>AI model: {{ r.aiModel }}</span>
+    }
+  </div>
+
+  @if (error()) {
+    <p class="alert alert-error" role="alert">{{ error() }}</p>
+  }
+
+  @if (activityStats(); as a) {
+    <section class="kpis" aria-label="Key numbers">
+      <div class="kpi"><span class="muted">Students</span><span class="num">{{ studentCount() }}</span></div>
+      <div class="kpi"><span class="muted">Book views</span><span class="num">{{ a.totalViews }}</span></div>
+      <div class="kpi"><span class="muted">Ratings</span><span class="num">{{ a.totalRatings }}</span></div>
+      <div class="kpi"><span class="muted">Favorites</span><span class="num">{{ a.totalFavorites }}</span></div>
+      <div class="kpi plum"><span>Questions to {{ assistant }} (30 days)</span><span class="num">{{ recoStats()?.chatQuestionsLast30Days ?? 0 }}</span></div>
+    </section>
+
+    <section class="cards">
+      <div class="card stack">
+        <h2>Feedback on recommendations</h2>
+        <div class="split" role="img" [attr.aria-label]="a.acceptedRecommendations + ' accepted, ' + a.rejectedRecommendations + ' rejected'">
+          <span class="yes" [style.flex]="a.acceptedRecommendations || 0.0001"></span>
+          <span class="no" [style.flex]="a.rejectedRecommendations || 0.0001"></span>
+        </div>
+        <div class="row legend">
+          <span><span class="sw yes" aria-hidden="true"></span><strong>{{ a.acceptedRecommendations }}</strong> accepted ({{ acceptedPercent() }}%)</span>
+          <span><span class="sw no" aria-hidden="true"></span><strong>{{ a.rejectedRecommendations }}</strong> rejected</span>
+        </div>
+        <span class="muted small">Rejected books give a penalty to similar books in the next lists.</span>
+      </div>
+
+      <div class="card stack">
+        <h2>Most viewed</h2>
+        @for (b of mostViewed(); track b.title) {
+          <div class="bar">
+            <span class="bar-label"><span class="t">{{ b.title }}</span><span class="muted">{{ b.count }}</span></span>
+            <span class="track"><span class="fill blue" [style.width.%]="b.percent"></span></span>
+          </div>
+        } @empty { <p class="muted">No views yet.</p> }
+      </div>
+
+      <div class="card stack">
+        <h2>Most recommended</h2>
+        @for (b of mostRecommended(); track b.title) {
+          <div class="bar">
+            <span class="bar-label"><span class="t">{{ b.title }}</span><span class="muted">{{ b.count }}</span></span>
+            <span class="track"><span class="fill" [style.width.%]="b.percent"></span></span>
+          </div>
+        } @empty { <p class="muted">No recommendations shown yet.</p> }
+      </div>
+    </section>
+  } @else if (!error()) {
+    <p class="muted">Loading the statistics…</p>
+  }
+</main>

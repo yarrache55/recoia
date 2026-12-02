@@ -1,0 +1,112 @@
+<main class="wrap page">
+  <div class="page-header">
+    <div class="grow">
+      <span class="eyebrow">University library</span>
+      <h1>Catalogue · {{ books().length }} books</h1>
+    </div>
+    <label class="btn" for="csv-file">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+      Import a CSV file
+    </label>
+    <input id="csv-file" class="visually-hidden" type="file" accept=".csv,text/csv" (change)="importFile($event)" [disabled]="busy()">
+    <button type="button" class="btn" (click)="syncAi()" [disabled]="busy()">Compute AI vectors</button>
+    <button type="button" class="btn btn-primary" (click)="openNew()">Add a book</button>
+  </div>
+
+  <p class="muted small">CSV columns: title, author, genre, year, pages, tags (separated by “;”), description, imageUrl</p>
+
+  @if (message()) {
+    <p class="alert alert-ok" role="status">{{ message() }}</p>
+  }
+  @if (error()) {
+    <p class="alert alert-error" role="alert">{{ error() }}</p>
+  }
+
+  @if (editingId() !== null) {
+    <form class="panel editor" (ngSubmit)="save()">
+      <h2>{{ editingId() ? 'Edit the book' : 'Add a book' }}</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label for="f-title">Title</label>
+          <input id="f-title" class="input" name="title" [ngModel]="form().title" (ngModelChange)="patch('title', $event)" required>
+        </div>
+        <div class="field">
+          <label for="f-author">Author(s)</label>
+          <input id="f-author" class="input" name="author" [ngModel]="form().author" (ngModelChange)="patch('author', $event)" required>
+        </div>
+        <div class="field">
+          <label for="f-genre">Subject</label>
+          <input id="f-genre" class="input" name="genre" [ngModel]="form().genre" (ngModelChange)="patch('genre', $event)" required placeholder="e.g. Statistics">
+        </div>
+        <div class="field">
+          <label for="f-tags">Keywords (separated by “;”)</label>
+          <input id="f-tags" class="input" name="tags" [(ngModel)]="tagsText" placeholder="probability; exercises">
+        </div>
+        <div class="field">
+          <label for="f-year">Year</label>
+          <input id="f-year" class="input" type="number" name="year" [ngModel]="form().publicationYear" (ngModelChange)="patch('publicationYear', $event)">
+        </div>
+        <div class="field">
+          <label for="f-pages">Pages</label>
+          <input id="f-pages" class="input" type="number" name="pages" [ngModel]="form().pages" (ngModelChange)="patch('pages', $event)">
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-desc">Description (used by the AI: be precise)</label>
+        <textarea id="f-desc" class="input" name="description" rows="3" [ngModel]="form().description" (ngModelChange)="patch('description', $event)"></textarea>
+      </div>
+      <div class="row">
+        <button type="submit" class="btn btn-primary" [disabled]="busy() || !form().title || !form().author || !form().genre">Save</button>
+        <button type="button" class="btn" (click)="editingId.set(null)">Cancel</button>
+      </div>
+    </form>
+  }
+
+  <div class="card">
+    <div class="row" style="margin-bottom: 12px">
+      <label for="filter" class="visually-hidden">Filter the catalogue</label>
+      <input id="filter" class="input filter" [ngModel]="filter()" (ngModelChange)="filter.set($event)" placeholder="Filter by title, author or subject…">
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr><th scope="col">Book</th><th scope="col">Subject</th><th scope="col">Year</th><th scope="col">Pages</th><th scope="col" class="right">Actions</th></tr>
+        </thead>
+        <tbody>
+          @for (b of filtered(); track b.id) {
+            <tr>
+              <td>
+                <span class="book">
+                  <span class="mini"><app-book-cover [book]="b" size="sm" /></span>
+                  <span class="names"><strong>{{ b.title }}</strong><span class="author">{{ b.author }}</span></span>
+                </span>
+              </td>
+              <td>{{ b.genre }}</td>
+              <td>{{ b.publicationYear ?? '–' }}</td>
+              <td>{{ b.pages ?? '–' }}</td>
+              <td>
+                <span class="actions">
+                  <label class="btn btn-icon" [for]="'cover-' + b.id" [attr.aria-label]="'Upload the cover of ' + b.title" title="Upload the cover">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>
+                  </label>
+                  <input [id]="'cover-' + b.id" class="visually-hidden" type="file" accept="image/*" (change)="uploadCover(b, $event)">
+                  <button type="button" class="btn btn-icon" (click)="openEdit(b)" [attr.aria-label]="'Edit ' + b.title" title="Edit">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>
+                  </button>
+                  <button type="button" class="btn btn-danger" [class.btn-icon]="confirmDeleteId() !== b.id" (click)="remove(b)"
+                          [attr.aria-label]="confirmDeleteId() === b.id ? 'Confirm: delete ' + b.title : 'Delete ' + b.title" title="Delete">
+                    @if (confirmDeleteId() === b.id) { Sure? } @else {
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>
+                    }
+                  </button>
+                </span>
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="5" class="muted">No book.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>

@@ -1,0 +1,17 @@
+<article class="card-book">
+  <a class="link" [routerLink]="['/books', id()]">
+    <app-book-cover [book]="book()" />
+    <span class="title">{{ book().title }}</span>
+  </a>
+  <span class="author">{{ book().author }}</span>
+  @if (pages()) {
+    <span class="meta">{{ pages() }} pages</span>
+  }
+  @if (match() !== null) {
+    <span class="pill pill-plum match">{{ match() }}% for you</span>
+  }
+  @if (reason()) {
+    <span class="reason">{{ reason() }}</span>
+  }
+  <div class="actions"><ng-content /></div>
+</article>

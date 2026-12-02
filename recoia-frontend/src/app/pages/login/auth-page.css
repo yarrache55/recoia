@@ -1,0 +1,32 @@
+/* Shared by the login and sign-up pages */
+.frame { min-height: 100vh; padding: 32px; }
+.shell {
+  max-width: 1376px; margin: 0 auto; min-height: calc(100vh - 64px);
+  display: flex; flex-wrap: wrap; border-radius: var(--radius-lg); overflow: hidden;
+  background: var(--paper); box-shadow: 0 30px 60px -30px rgba(59, 47, 63, 0.35);
+}
+.side { flex: 1 1 420px; padding: 44px; background: var(--panel); display: flex; flex-direction: column; gap: 22px; }
+.brand { display: flex; align-items: center; gap: 12px; font-family: var(--font-title); font-size: 24px; font-weight: 700; }
+.small { font-family: var(--font-body); font-size: 13px; font-weight: 700; }
+.logo { width: 44px; height: 44px; border-radius: 14px; background: #fff; display: flex; align-items: center; justify-content: center; }
+.hero { font-size: 44px; line-height: 1.08; }
+.accent { color: var(--plum); }
+.lead { margin: 0; max-width: 420px; font-size: 16px; line-height: 1.6; color: #5E5058; }
+.stack { margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.stack span { border-radius: 5px; display: block; }
+
+.main { flex: 999 1 520px; padding: 44px 48px; display: flex; justify-content: center; align-items: flex-start; }
+.form { width: 100%; max-width: 620px; display: flex; flex-direction: column; gap: 18px; }
+.form-title { font-size: 30px; }
+.form .muted { margin: -10px 0 0; }
+.big { align-self: flex-start; min-height: 54px; padding: 0 30px; font-size: 16px; }
+.demo { font-size: 13px; color: var(--muted); }
+.subjects { padding: 18px; border-radius: 24px; background: var(--panel); display: flex; flex-direction: column; gap: 12px; border: 0; margin: 0; }
+.subjects legend { float: left; width: 100%; padding: 0; font-size: 14px; font-weight: 800; }
+
+@media (max-width: 720px) {
+  .frame { padding: 0; }
+  .shell { border-radius: 0; }
+  .side, .main { padding: 24px; }
+  .hero { font-size: 32px; }
+}

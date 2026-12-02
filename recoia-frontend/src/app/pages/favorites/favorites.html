@@ -1,0 +1,26 @@
+<main class="page" style="padding: 26px 32px 40px">
+  <div class="page-header">
+    <div class="grow">
+      <span class="eyebrow">Your shelf</span>
+      <h1>My favorites</h1>
+    </div>
+  </div>
+
+  @if (error()) {
+    <p class="alert alert-error" role="alert">{{ error() }}</p>
+  }
+
+  @if (books(); as list) {
+    <div class="grid-books">
+      @for (b of list; track b.id) {
+        <app-book-card [book]="b">
+          <button type="button" class="btn btn-small" (click)="remove(b)" [attr.aria-label]="'Remove ' + b.title + ' from favorites'">Remove</button>
+        </app-book-card>
+      } @empty {
+        <p class="muted">No favorites yet. <a routerLink="/explore">Explore the catalogue</a> and tap “Add to favorites”.</p>
+      }
+    </div>
+  } @else if (!error()) {
+    <p class="muted">Loading your favorites…</p>
+  }
+</main>

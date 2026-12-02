@@ -1,0 +1,51 @@
+<main class="page" style="padding: 26px 32px 40px; max-width: 820px">
+  <div class="page-header">
+    <div class="grow">
+      <span class="eyebrow">{{ email() }}</span>
+      <h1>My profile</h1>
+    </div>
+  </div>
+
+  @if (message()) {
+    <p class="alert alert-ok" role="status">{{ message() }}</p>
+  }
+  @if (error()) {
+    <p class="alert alert-error" role="alert">{{ error() }}</p>
+  }
+
+  <form class="page" (ngSubmit)="save()">
+    <div class="form-grid">
+      <div class="field">
+        <label for="p-name">Full name</label>
+        <input id="p-name" class="input" name="fullName" [(ngModel)]="fullName" required>
+      </div>
+      <div class="field">
+        <label for="p-program">Study program</label>
+        <select id="p-program" class="input" name="program" [(ngModel)]="program">
+          <option value="" disabled>Choose your program…</option>
+          @for (g of groups; track g.department) {
+            <optgroup [label]="g.department">
+              @for (p of g.programs; track p) {
+                <option [value]="programValue(g.department, p)">{{ p }}</option>
+              }
+            </optgroup>
+          }
+        </select>
+      </div>
+    </div>
+
+    <div class="panel page" style="gap: 12px">
+      <h2 id="subjects-title" style="font-size: 18px">My subjects <span class="muted" style="font-size: 14px">· {{ interests().length }} chosen</span></h2>
+      <app-chip-group [options]="subjects()" [(selected)]="interests" label="My subjects" />
+    </div>
+
+    <div class="field">
+      <label for="p-pref">What kind of books help me</label>
+      <textarea id="p-pref" class="input" name="preferences" [(ngModel)]="preferences" rows="3"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary" style="align-self: flex-start" [disabled]="saving()">
+      {{ saving() ? 'Saving…' : 'Save my profile' }}
+    </button>
+  </form>
+</main>

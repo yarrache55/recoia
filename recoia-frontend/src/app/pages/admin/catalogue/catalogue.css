@@ -1,0 +1,13 @@
+.wrap { padding: 28px 36px 40px; }
+.small { font-size: 13px; margin: -12px 0 0; }
+.editor { display: flex; flex-direction: column; gap: 14px; }
+.editor .input { background: #fff; }
+.filter { max-width: 420px; }
+.book { display: flex; align-items: center; gap: 12px; }
+.mini { width: 40px; flex-shrink: 0; }
+.names { display: flex; flex-direction: column; gap: 2px; }
+.author { font-size: 13px; color: var(--author); font-weight: 600; }
+.right { text-align: right; }
+.actions { display: flex; justify-content: flex-end; gap: 6px; }
+label.btn { cursor: pointer; }
+input[type='file']:focus-visible + .btn, label.btn:focus-within { outline: 3px solid var(--plum); outline-offset: 2px; }

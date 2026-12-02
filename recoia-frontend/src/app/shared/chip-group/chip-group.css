@@ -1,0 +1,9 @@
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 40px; padding: 0 14px; border-radius: 999px;
+  border: 1.5px solid #E2D6C9; background: #fff; color: var(--ink);
+  font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.chip:hover { border-color: var(--plum); }
+.chip.on { background: var(--plum); border-color: var(--plum); color: #fff; }

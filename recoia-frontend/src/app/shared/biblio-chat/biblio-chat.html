@@ -1,0 +1,61 @@
+<aside class="chat" [attr.aria-label]="name + ', the library assistant'">
+  <header class="head">
+    <span class="avatar" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="11" r="3"/><circle cx="16" cy="11" r="3"/><path d="M11 11h2M5 11H3M21 11h-2M7 18c3 1.5 7 1.5 10 0"/></svg>
+    </span>
+    <span class="who">
+      <span class="name">{{ name }}</span>
+      <span class="sub">Your library assistant · only books we have</span>
+    </span>
+  </header>
+
+  <div class="messages" #list aria-live="polite">
+    @if (chat.messages().length === 0) {
+      <p class="bubble biblio">Hi! Describe the book you need (a subject, a level, an exam…) and I’ll find it on our shelves.</p>
+    }
+    @for (m of chat.messages(); track $index) {
+      @if (m.from === 'student') {
+        <p class="bubble student">{{ m.text }}</p>
+      } @else {
+        <div class="bubble biblio" [class.error]="m.error">
+          <p>{{ m.text }}</p>
+          @if (m.books?.length) {
+            <div class="suggestions">
+              @for (b of m.books; track b.bookId) {
+                <a class="suggestion" [routerLink]="['/books', b.bookId]">
+                  <span class="mini" aria-hidden="true"></span>
+                  <span class="info">
+                    <span class="t">{{ b.title }}</span>
+                    <span class="a">{{ b.author }}</span>
+                  </span>
+                </a>
+              }
+            </div>
+          }
+          @if (m.model) {
+            <span class="model">Answered by {{ m.model }}</span>
+          }
+        </div>
+      }
+    }
+    @if (chat.thinking()) {
+      <p class="bubble biblio thinking">{{ name }} is looking on the shelves…</p>
+    }
+  </div>
+
+  <div class="quick">
+    @for (s of suggestions; track s) {
+      <button type="button" class="btn btn-small" (click)="send(s)" [disabled]="chat.thinking()">{{ s }}</button>
+    }
+  </div>
+
+  <form class="composer" (ngSubmit)="send()">
+    <label for="biblio-input" class="visually-hidden">Message to {{ name }}</label>
+    <input id="biblio-input" class="input" name="message" [(ngModel)]="draft" maxlength="500"
+           placeholder="Describe the book you need…" autocomplete="off">
+    <button type="submit" class="send" aria-label="Send" [disabled]="chat.thinking() || !draft().trim()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-3-6z"/><path d="M11 14l9-10"/></svg>
+    </button>
+  </form>
+  <p class="privacy">Don’t share personal information. Your questions are not saved.</p>
+</aside>

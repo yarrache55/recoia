@@ -1,0 +1,47 @@
+<div class="frame">
+  <div class="shell">
+    <aside class="side">
+      <span class="brand">
+        <span class="logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2" fill="#E9775F"/><rect x="13" y="3" width="8" height="8" rx="2" fill="#F2B544"/><rect x="3" y="13" width="8" height="8" rx="2" fill="#4E9A8F"/><rect x="13" y="13" width="8" height="8" rx="2" fill="#6F5BAA"/></svg>
+        </span>
+        {{ appName }} <span class="muted small">· University library</span>
+      </span>
+      <h1 class="hero">The library’s books,<br>picked for <span class="accent">your</span> studies.</h1>
+      <p class="lead">Our AI reads every book of the university library and suggests the ones that fit your subjects — and Biblio answers your questions.</p>
+      <div class="stack" aria-hidden="true">
+        <span style="width: 120px; height: 24px; background: #E9775F; margin-left: 16px"></span>
+        <span style="width: 140px; height: 30px; background: #6F5BAA"></span>
+        <span style="width: 128px; height: 24px; background: #F2B544; margin-left: -12px"></span>
+        <span style="width: 146px; height: 32px; background: #4E9A8F"></span>
+        <span style="width: 132px; height: 26px; background: #D9668A; margin-left: 10px"></span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <form class="form" (ngSubmit)="submit()">
+        <h2 class="form-title">Welcome back</h2>
+        <p class="muted">No account yet? <a routerLink="/signup"><strong>Create one</strong></a></p>
+
+        @if (error()) {
+          <p class="alert alert-error" role="alert">{{ error() }}</p>
+        }
+
+        <div class="field">
+          <label for="email">University email</label>
+          <input id="email" class="input" type="email" name="email" [(ngModel)]="email" required autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" class="input" type="password" name="password" [(ngModel)]="password" required autocomplete="current-password">
+        </div>
+
+        <button type="submit" class="btn btn-primary big" [disabled]="loading() || !email() || !password()">
+          {{ loading() ? 'Logging in…' : 'Log in' }}
+        </button>
+
+        <p class="demo">Demo accounts: <code>admin&#64;recoia.edu</code> / <code>admin123</code> · any seeded student / <code>student123</code></p>
+      </form>
+    </main>
+  </div>
+</div>
