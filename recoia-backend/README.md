@@ -17,7 +17,7 @@ Spring Boot microservices + Spring Cloud + REST / GraphQL / gRPC + a local AI (O
 | activity-service | business | 8083 (+ gRPC 9093) | Views, ratings, favorites, feedback, stats | REST, **gRPC server** |
 | recommendation-service | business | 8084 | AI recommendations + Biblio chatbot (Ollama, local) | REST, **gRPC client**, Feign |
 
-Each business service has its **own H2 database** (file in `./data/`).
+Each business service has its **own PostgreSQL database**: `user_db`, `catalog_db`, `activity_db`, `recommendation_db`.
 
 ```mermaid
 flowchart LR
@@ -37,6 +37,9 @@ flowchart LR
 ## Requirements
 
 - Java 17 or more, Maven (IntelliJ includes Maven)
+- **PostgreSQL**: create the 4 databases once by running `docs/init-db.sql`
+    (e.g. `psql -U postgres -f docs/init-db.sql`). Default login: `postgres` / `postgres`,
+    or set the `DB_PASSWORD` environment variable.
 - **Ollama** (the AI, runs locally, no internet needed): install it from ollama.com, then run once:
   `ollama pull nomic-embed-text` (vectors) and `ollama pull llama3.2` (Biblio chatbot)
 
@@ -93,6 +96,6 @@ curl -s -X POST http://localhost:8080/graphql -H "Authorization: Bearer TOKEN" -
 ```
 
 Useful pages: Eureka http://localhost:8761 · GraphiQL http://localhost:8082/graphiql ·
-H2 consoles http://localhost:808X/h2-console (JDBC URL `jdbc:h2:file:./data/<service>-db`, user `sa`).
+
 
 More details: [docs/EXPLANATION.md](docs/EXPLANATION.md)

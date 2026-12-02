@@ -218,8 +218,10 @@ students' data private. The code only does HTTP calls, so changing the model is 
 The Maven plugin `protobuf-maven-plugin` generates `CatalogServiceGrpc`, `BookMessage`... during `mvn compile`
 (folder `target/generated-sources`).
 
-**Why H2?** Same as the course TPs, zero installation. Switching to MySQL = change `spring.datasource.url` +
-add the driver dependency (and use a `TEXT` column for the vectors).
+**Why PostgreSQL?** It is a free, production-grade relational database, and Spring Data JPA works with it
+by only changing the driver dependency and `spring.datasource.url`. Each service has its own database
+(`user_db`, `catalog_db`, `activity_db`, `recommendation_db`), and Hibernate creates the tables
+automatically (`ddl-auto=update`). I started with H2 for development, then switched.
 
 ---
 
